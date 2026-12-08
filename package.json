@@ -1,0 +1,25 @@
+{
+  "name": "travel-blogs-webarchive",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node scripts/archive.mjs dev",
+    "build": "node scripts/archive.mjs build",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "astro": "^7.4.14",
+    "mdast-util-to-string": "^4.0.0",
+    "unist-util-visit-parents": "^6.0.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

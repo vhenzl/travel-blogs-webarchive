@@ -1,0 +1,59 @@
+---
+import { archives, getArchive } from '../../archive.config.mjs';
+import ArchiveBanner from '../components/ArchiveBanner.astro';
+import '../styles/archive.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  home?: boolean;
+  activePage?: string;
+}
+
+const archive = getArchive();
+const { title, description = archive.description, home = false, activePage } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', archive.url);
+const otherBlogs = archives.filter(({ id }) => id !== archive.id);
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {archive.title}</title>
+    <meta name="description" content={description || archive.description} />
+    <link rel="canonical" href={canonical.href} />
+  </head>
+  <body style={`--accent: ${archive.accent}`}>
+    <a href="#obsah" class="skip-link">Přejít k obsahu</a>
+    <header class="masthead">
+      <div class="site-identity reading-width">
+        <a href="/" class="site-title">{archive.title}</a>
+        <p class="site-description">{archive.description}</p>
+      </div>
+      {home && <ArchiveBanner />}
+      <nav aria-label="Hlavní nabídka" class="site-nav">
+        <ul class="reading-width">
+          <li><a href="/" aria-current={home ? 'page' : undefined}>Deník</a></li>
+          {archive.pages.map(({ slug, title }) => (
+            <li><a href={`/${slug}`} aria-current={activePage === slug ? 'page' : undefined}>{title}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main class="reading-width">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <nav class="reading-width" aria-labelledby="dalsi-deniky">
+        <p id="dalsi-deniky">Další cestovní deníky</p>
+        <ul>
+          {otherBlogs.map(({ title, url }) => <li><a href={new URL('/', url).href}>{title}</a></li>)}
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection, render } from 'astro:content';
+import { getArchive } from '../../../archive.config.mjs';
+import PostList from '../../components/PostList.astro';
+import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
+import { formatDay, getExcerpt, getPosts, type ArchiveEntry } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const [posts, pages] = await Promise.all([
+    getPosts(),
+    getCollection('archive', ({ id }) => !id.includes('/')),
+  ]);
+  const byDate = new Map<string, ArchiveEntry[]>();
+
+  for (const post of posts) {
+    const [day] = post.id.split('/');
+    const entries = byDate.get(day) ?? [];
+    entries.push(post);
+    byDate.set(day, entries);
+  }
+
+  const config = getArchive();
+  return [
+    ...Array.from(byDate, ([slug, entries]) => ({
+      params: { slug },
+      props: { title: formatDay(slug), posts: entries, page: undefined },
+    })),
+    ...pages.map((page) => ({
+      params: { slug: page.id },
+      props: { title: config.pages.find(({ slug }) => slug === page.id)?.title ?? page.id, posts: undefined, page },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { title, posts, page } = Astro.props;
+const { Content } = page ? await render(page) : { Content: undefined };
+---
+
+<ArchiveLayout title={title} description={page && getExcerpt(page)} activePage={page?.id}>
+  <h1 id="obsah" tabindex="-1">{title}</h1>
+  {posts && <PostList posts={posts} />}
+  {Content && <div class="prose"><Content /></div>}
+</ArchiveLayout>

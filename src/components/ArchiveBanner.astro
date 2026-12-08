@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getArchive } from '../../archive.config.mjs';
+
+const sources = import.meta.glob<ImageMetadata>('@archive-content/assets/*.jpg', {
+  eager: true,
+  import: 'default',
+});
+const banners = getArchive().banners.map(({ file, alt }) => {
+  const source = Object.keys(sources).find((path) => path.endsWith(`/assets/${file}`));
+  if (!source) throw new Error(`Missing header photo ${file}`);
+
+  return {
+    src: sources[source],
+    alt,
+    widths: [400, 640, 800, 1000],
+    sizes: 'min(100vw - 2 * clamp(1rem, 3vw, 2rem), 1000px)',
+    loading: 'eager' as const,
+    fetchpriority: 'high' as const,
+  };
+});
+---
+
+<div class="banner">
+  {banners.length > 1 ? (
+    <>
+      <template id="banner-options">
+        {banners.map((image) => <Image {...image} />)}
+      </template>
+      <noscript><Image {...banners[0]} /></noscript>
+      <script is:inline>
+        {
+          const template = document.getElementById('banner-options');
+          const images = template.content.children;
+          const chosen = images[Math.floor(Math.random() * images.length)];
+          template.replaceWith(chosen);
+        }
+      </script>
+    </>
+  ) : <Image {...banners[0]} />}
+</div>
+
+<style>
+  .banner {
+    inline-size: var(--wide);
+    aspect-ratio: 1000 / 288;
+    margin-inline: auto;
+    background: var(--surface);
+  }
+
+  .banner :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import { formatPostTitle, getExcerpt, type ArchiveEntry } from '../lib/posts';
+
+interface Props {
+  posts: ArchiveEntry[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ol class="post-list" role="list">
+  {posts.map((post) => {
+    const excerpt = getExcerpt(post);
+
+    return (
+      <li>
+        <h2>
+          <a href={`/${post.id}`}>
+            <time datetime={post.data.date.toISOString()}>{formatPostTitle(post)}</time>
+          </a>
+        </h2>
+        {excerpt && <p>{excerpt}</p>}
+      </li>
+    );
+  })}
+</ol>
