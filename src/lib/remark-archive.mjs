@@ -4,10 +4,16 @@ import { visitParents } from 'unist-util-visit-parents';
 
 const excerptLength = 190;
 
+function excerptText(node) {
+  if (node.type === 'break') return ' ';
+  if (node.children) return node.children.map(excerptText).join('');
+  return toString(node, { includeImageAlt: false, includeHtml: false });
+}
+
 function makeExcerpt(tree) {
   const text = tree.children
     .filter((node) => node.type === 'paragraph')
-    .map((node) => toString(node, { includeImageAlt: false, includeHtml: false }))
+    .map(excerptText)
     .join(' ')
     .replace(/\s+/g, ' ')
     .trim();
