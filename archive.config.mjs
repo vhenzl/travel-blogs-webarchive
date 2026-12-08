@@ -33,6 +33,7 @@ export const archives = [
     description: 'Zápisky z cest po Toskánsku',
     url: 'https://italie13.henal.net',
     accent: '#ed4609',
+    linkColor: '#d84008',
     port: 4323,
     pages: [],
     banners: [{ file: '6914403716_firenze.jpg', alt: 'Panorama Florencie' }],

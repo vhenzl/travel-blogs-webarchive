@@ -35,13 +35,13 @@ function formatAngle(value: number, positive: string, negative: string) {
 <ArchiveLayout title={title} description={getExcerpt(post)}>
   <article>
     <header class="post-header">
-      <h1 id="obsah" tabindex="-1">
+      <h1>
         <time datetime={post.data.date.toISOString()}>{title}</time>
       </h1>
       {location && (
         <p class="coordinates">
-          Přibližná poloha{' '}
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location.lat},${location.lng}`)}`}>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location.lat},${location.lng}`)}`} title="Přibližná poloha">
+            <span class="visually-hidden">Přibližná poloha{' '}</span>
             <span>{formatAngle(location.lat, 'N', 'S')}</span>{' '}<span>{formatAngle(location.lng, 'E', 'W')}</span>
           </a>
         </p>
@@ -56,15 +56,17 @@ function formatAngle(value: number, positive: string, negative: string) {
   {(previous || next) && (
     <nav class="adjacent-posts" aria-label="Sousední zápisky">
       {previous && (
-        <a href={`/${previous.id}`} rel="prev">
-          <span>Předchozí zápisek</span>
+        <a href={`/${previous.id}`} rel="prev" title="Předchozí zápisek">
+          <span aria-hidden="true">←</span>
+          <span class="visually-hidden">Předchozí zápisek{' '}</span>
           <time datetime={previous.data.date.toISOString()}>{formatPostTitle(previous)}</time>
         </a>
       )}
       {next && (
-        <a href={`/${next.id}`} rel="next">
-          <span>Následující zápisek</span>
+        <a href={`/${next.id}`} rel="next" title="Následující zápisek">
+          <span class="visually-hidden">Následující zápisek{' '}</span>
           <time datetime={next.data.date.toISOString()}>{formatPostTitle(next)}</time>
+          <span aria-hidden="true">→</span>
         </a>
       )}
     </nav>

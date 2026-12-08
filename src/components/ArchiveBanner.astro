@@ -15,7 +15,7 @@ const banners = getArchive().banners.map(({ file, alt }) => {
     src: sources[source],
     alt,
     widths: [400, 640, 800, 1000],
-    sizes: 'min(100vw - 2 * clamp(1rem, 3vw, 2rem), 1000px)',
+    sizes: '(max-width: 41rem) 100vw, min(100vw - 4rem, 1000px)',
     loading: 'eager' as const,
     fetchpriority: 'high' as const,
   };
@@ -43,15 +43,15 @@ const banners = getArchive().banners.map(({ file, alt }) => {
 
 <style>
   .banner {
-    inline-size: var(--wide);
-    aspect-ratio: 1000 / 288;
-    margin-inline: auto;
-    background: var(--surface);
+    --banner-ratio: 1000 / 288;
+    aspect-ratio: var(--banner-ratio);
   }
 
   .banner :global(img) {
     display: block;
     inline-size: 100%;
     block-size: auto;
+    aspect-ratio: var(--banner-ratio);
+    object-fit: cover;
   }
 </style>

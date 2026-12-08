@@ -14,10 +14,14 @@ const archive = getArchive();
 const { title, description = archive.description, home = false, activePage } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', archive.url);
 const otherBlogs = archives.filter(({ id }) => id !== archive.id);
+const colors = {
+  '--accent': archive.accent,
+  '--link-color': archive.linkColor ?? archive.accent,
+};
 ---
 
 <!doctype html>
-<html lang="cs">
+<html lang="cs" style={colors}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,16 +29,16 @@ const otherBlogs = archives.filter(({ id }) => id !== archive.id);
     <meta name="description" content={description || archive.description} />
     <link rel="canonical" href={canonical.href} />
   </head>
-  <body style={`--accent: ${archive.accent}`}>
+  <body>
     <a href="#obsah" class="skip-link">Přejít k obsahu</a>
     <header class="masthead">
-      <div class="site-identity reading-width">
+      <div class="site-identity">
         <a href="/" class="site-title">{archive.title}</a>
         <p class="site-description">{archive.description}</p>
       </div>
-      {home && <ArchiveBanner />}
+      <ArchiveBanner />
       <nav aria-label="Hlavní nabídka" class="site-nav">
-        <ul class="reading-width">
+        <ul>
           <li><a href="/" aria-current={home ? 'page' : undefined}>Deník</a></li>
           {archive.pages.map(({ slug, title }) => (
             <li><a href={`/${slug}`} aria-current={activePage === slug ? 'page' : undefined}>{title}</a></li>
@@ -43,13 +47,12 @@ const otherBlogs = archives.filter(({ id }) => id !== archive.id);
       </nav>
     </header>
 
-    <main class="reading-width">
+    <main id="obsah" class="reading-width" tabindex="-1">
       <slot />
     </main>
 
     <footer class="site-footer">
-      <nav class="reading-width" aria-labelledby="dalsi-deniky">
-        <p id="dalsi-deniky">Další cestovní deníky</p>
+      <nav class="reading-width" aria-label="Další cestovní deníky">
         <ul>
           {otherBlogs.map(({ title, url }) => <li><a href={new URL('/', url).href}>{title}</a></li>)}
         </ul>

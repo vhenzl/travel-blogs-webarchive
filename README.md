@@ -1,6 +1,6 @@
 # Travel blog archives
 
-One Astro project generates the Czech travel diaries for Madrid 2011, Norsko 2012, and Itálie 2013. The site titles, accent colors, homepage photos, standalone pages, and public URLs are configured in `archive.config.mjs`.
+One Astro project generates the Czech travel diaries for Madrid 2011, Norsko 2012, and Itálie 2013. The site titles, accent colors, header photos, standalone pages, and public URLs are configured in `archive.config.mjs`.
 
 ## Develop and build
 

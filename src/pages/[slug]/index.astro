@@ -40,7 +40,7 @@ const { Content } = page ? await render(page) : { Content: undefined };
 ---
 
 <ArchiveLayout title={title} description={page && getExcerpt(page)} activePage={page?.id}>
-  <h1 id="obsah" tabindex="-1">{title}</h1>
+  <h1>{title}</h1>
   {posts && <PostList posts={posts} />}
   {Content && <div class="prose"><Content /></div>}
 </ArchiveLayout>
