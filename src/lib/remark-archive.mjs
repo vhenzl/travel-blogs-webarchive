@@ -24,7 +24,7 @@ function makeExcerpt(tree) {
   return `${text.slice(0, wordBoundary > 0 ? wordBoundary : excerptLength)}…`;
 }
 
-export function remarkArchive(imageDirectory) {
+export function remarkArchive({ imageDirectory }) {
   return (tree, file) => {
     file.data.astro.frontmatter.archiveExcerpt = makeExcerpt(tree);
 

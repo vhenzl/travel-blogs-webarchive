@@ -1,3 +1,5 @@
+import { hash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
@@ -7,6 +9,14 @@ import { remarkArchive } from './src/lib/remark-archive.mjs';
 const archive = getArchive();
 const contentDirectory = new URL(`./content/${archive.id}/`, import.meta.url);
 const projectPath = (path) => fileURLToPath(new URL(path, import.meta.url));
+const remarkArchiveOptions = {
+  imageDirectory: fileURLToPath(new URL('images/', contentDirectory)),
+  // Astro hashes these options when deciding whether to reuse rendered content.
+  sourceDigest: hash(
+    'sha256',
+    readFileSync(new URL('./src/lib/remark-archive.mjs', import.meta.url)),
+  ),
+};
 
 export default defineConfig({
   site: archive.url,
@@ -17,7 +27,7 @@ export default defineConfig({
   server: { port: archive.port },
   markdown: {
     processor: unified({
-      remarkPlugins: [[remarkArchive, fileURLToPath(new URL('images/', contentDirectory))]],
+      remarkPlugins: [[remarkArchive, remarkArchiveOptions]],
       smartypants: false,
     }),
   },
