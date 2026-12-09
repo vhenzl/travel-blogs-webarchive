@@ -1,4 +1,5 @@
 ---
+title: Mapy
 wpUrlPath: /mapy
 date: 2012-09-30T21:02:47.000Z
 location: null

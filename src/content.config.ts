@@ -4,18 +4,27 @@ import { z } from 'astro/zod';
 import { getArchive } from '../archive.config.mjs';
 
 const { id } = getArchive();
+const base = new URL(`../content/${id}/`, import.meta.url);
+const generateId = ({ entry }: { entry: string }) => entry.slice(0, -'.md'.length);
+const exportMetadata = z.object({
+  wpUrlPath: z.string().startsWith('/'),
+  date: z.coerce.date(),
+  location: z.object({ lat: z.number(), lng: z.number() }).nullable(),
+});
 
 export const collections = {
-  archive: defineCollection({
+  posts: defineCollection({
     loader: glob({
-      base: new URL(`../content/${id}/`, import.meta.url),
-      pattern: ['posts/????-??-??/??-??.md', 'pages/*.md'],
-      generateId: ({ entry }) => entry.slice(entry.indexOf('/') + 1, -'.md'.length),
+      base: new URL('posts/', base),
+      pattern: '????-??-??/??-??.md',
+      generateId,
     }),
-    schema: z.object({
-      wpUrlPath: z.string().startsWith('/'),
-      date: z.coerce.date(),
-      location: z.object({ lat: z.number(), lng: z.number() }).nullable(),
+    schema: exportMetadata,
+  }),
+  pages: defineCollection({
+    loader: glob({ base: new URL('pages/', base), pattern: '*.md', generateId }),
+    schema: exportMetadata.extend({
+      title: z.string().trim().min(1).optional(),
     }),
   }),
 };

@@ -1,4 +1,5 @@
 ---
+title: O webu
 wpUrlPath: /o-webu
 date: 2012-07-19T08:27:48.000Z
 location: null

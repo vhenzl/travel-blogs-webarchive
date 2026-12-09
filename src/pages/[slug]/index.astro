@@ -1,17 +1,15 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { getCollection, render } from 'astro:content';
-import { getArchive } from '../../../archive.config.mjs';
+import { render } from 'astro:content';
 import PostList from '../../components/PostList.astro';
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
-import { formatDay, getExcerpt, getPosts, type ArchiveEntry } from '../../lib/posts';
+import { getExcerpt } from '../../lib/excerpts';
+import { getPages } from '../../lib/pages';
+import { formatDay, getPosts, type PostEntry } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
-  const [posts, pages] = await Promise.all([
-    getPosts(),
-    getCollection('archive', ({ id }) => !id.includes('/')),
-  ]);
-  const byDate = new Map<string, ArchiveEntry[]>();
+  const [posts, pages] = await Promise.all([getPosts(), getPages()]);
+  const byDate = new Map<string, PostEntry[]>();
 
   for (const post of posts) {
     const [day] = post.id.split('/');
@@ -20,15 +18,14 @@ export const getStaticPaths = (async () => {
     byDate.set(day, entries);
   }
 
-  const config = getArchive();
   return [
     ...Array.from(byDate, ([slug, entries]) => ({
       params: { slug },
       props: { title: formatDay(slug), posts: entries, page: undefined },
     })),
-    ...pages.map((page) => ({
-      params: { slug: page.id },
-      props: { title: config.pages.find(({ slug }) => slug === page.id)?.title ?? page.id, posts: undefined, page },
+    ...pages.map(({ slug, title, page }) => ({
+      params: { slug },
+      props: { title, posts: undefined, page },
     })),
   ];
 }) satisfies GetStaticPaths;

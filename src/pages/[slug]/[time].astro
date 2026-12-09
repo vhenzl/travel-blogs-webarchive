@@ -2,7 +2,8 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
-import { formatPostTitle, getExcerpt, getPosts } from '../../lib/posts';
+import { getExcerpt } from '../../lib/excerpts';
+import { formatPostTitle, getPosts } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();

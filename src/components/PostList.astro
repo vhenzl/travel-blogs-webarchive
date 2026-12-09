@@ -1,8 +1,9 @@
 ---
-import { formatPostTitle, getExcerpt, type ArchiveEntry } from '../lib/posts';
+import { getExcerpt } from '../lib/excerpts';
+import { formatPostTitle, type PostEntry } from '../lib/posts';
 
 interface Props {
-  posts: ArchiveEntry[];
+  posts: PostEntry[];
 }
 
 const { posts } = Astro.props;

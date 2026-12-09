@@ -1,6 +1,6 @@
 # Travel blog archives
 
-One Astro project generates the Czech travel diaries for Madrid 2011, Norsko 2012, and Itálie 2013. The site titles, accent colors, header photos, standalone pages, and public URLs are configured in `archive.config.mjs`.
+One Astro project generates the Czech travel diaries for Madrid 2011, Norsko 2012, and Itálie 2013. The site titles, accent colors, header photos, and public URLs are configured in `archive.config.mjs`.
 
 ## Develop and build
 
@@ -27,4 +27,6 @@ Deploy each output directory at the root of its own domain. The output uses dire
 
 `content/<archive>/posts/YYYY-MM-DD/HH-MM.md` becomes `/YYYY-MM-DD/HH-MM`. The day route `/YYYY-MM-DD` lists just that day's entries. The folder and filename provide the displayed local date and time. The exported timestamp supplies the machine-readable date.
 
-The standalone pages under `content/<archive>/pages/` keep their slugs. Photos from `content/<archive>/images/` are available at their original `/images/` paths, and Astro generates responsive versions for the articles. The frontmatter retains each post's `wpUrlPath` for a future hosting redirect configuration.
+Each `content/<archive>/pages/<slug>.md` file becomes `/<slug>` and appears in the main menu in slug order. The `title` frontmatter field supplies the page heading and menu label. It defaults to the slug.
+
+Photos from `content/<archive>/images/` are available at their original `/images/` paths, and Astro generates responsive versions for the articles. The frontmatter retains each post's `wpUrlPath` for a future hosting redirect configuration.
