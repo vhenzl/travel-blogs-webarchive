@@ -23,6 +23,7 @@ const remarkArchiveOptions = {
 export default defineConfig({
   site: archive.url,
   output: 'static',
+  build: { assets: 'assets' },
   integrations: [
     sitemap({
       serialize(entry) {
