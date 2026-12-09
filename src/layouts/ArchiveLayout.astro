@@ -1,6 +1,8 @@
 ---
+import { getImage } from 'astro:assets';
 import { archives, getArchive } from '../../archive.config.mjs';
 import ArchiveBanner from '../components/ArchiveBanner.astro';
+import { archiveBanners } from '../lib/banners';
 import { getPages } from '../lib/pages';
 import '../styles/archive.css';
 
@@ -9,11 +11,44 @@ interface Props {
   description?: string;
   home?: boolean;
   activePage?: string;
+  photo?: { path: string; alt?: string };
+  article?: { datePublished: string; author: { name: string; url: string } };
 }
 
 const archive = getArchive();
-const { title, description, home = false, activePage } = Astro.props;
+const { title, description, home = false, activePage, photo, article } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', archive.url);
+const previewBanner = archiveBanners.find(({ file }) => file === archive.previewBanner);
+if (!previewBanner) throw new Error(`Unknown preview banner ${archive.previewBanner} for ${archive.id}`);
+
+const previewImage = photo ?? {
+  path: (await getImage({
+    src: previewBanner.src,
+    width: 550,
+    height: 288,
+    fit: 'cover',
+    format: 'jpeg',
+    layout: 'none',
+  })).src,
+  alt: previewBanner.alt,
+};
+const previewUrl = new URL(previewImage.path, archive.url).href;
+const structuredData = article ? {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  url: canonical.href,
+  headline: title,
+  datePublished: article.datePublished,
+  author: { '@type': 'Person', ...article.author },
+  inLanguage: 'cs',
+  image: photo ? previewUrl : undefined,
+} : home ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  url: canonical.href,
+  name: archive.title,
+  inLanguage: 'cs',
+} : undefined;
 const otherBlogs = archives.filter(({ id }) => id !== archive.id);
 const pages = await getPages();
 const colors = {
@@ -23,13 +58,26 @@ const colors = {
 ---
 
 <!doctype html>
-<html lang="cs" style={colors}>
+<html lang="cs" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#" style={colors}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | {archive.title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={home ? archive.title : title} />
+    <meta property="og:site_name" content={archive.title} />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:url" content={canonical.href} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={previewUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    {previewImage.alt && <meta property="og:image:alt" content={previewImage.alt} />}
+    {article && <meta property="article:published_time" content={article.datePublished} />}
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+    )}
   </head>
   <body>
     <a href="#obsah" class="skip-link">Přejít k obsahu</a>

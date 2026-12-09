@@ -6,6 +6,7 @@ export const archives = [
     url: 'https://madrid11.henal.net',
     accent: '#e01b32',
     port: 4321,
+    previewBanner: 'cs-es-map.jpg',
     banners: [
       { file: 'puerta-de-alcala.jpg', alt: 'Brána Puerta de Alcalá v Madridu' },
       { file: 'torres-madrid.jpg', alt: 'Mrakodrapy Cuatro Torres v Madridu' },
@@ -23,6 +24,7 @@ export const archives = [
     url: 'https://norsko12.henal.net',
     accent: '#0158a2',
     port: 4322,
+    previewBanner: 'geiranger.jpg',
     banners: [{ file: 'geiranger.jpg', alt: 'Geirangerfjord v Norsku' }],
   },
   {
@@ -33,6 +35,7 @@ export const archives = [
     accent: '#ed4609',
     linkColor: '#d84008',
     port: 4323,
+    previewBanner: '6914403716_firenze.jpg',
     banners: [{ file: '6914403716_firenze.jpg', alt: 'Panorama Florencie' }],
   },
 ];

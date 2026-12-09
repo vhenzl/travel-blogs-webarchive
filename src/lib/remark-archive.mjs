@@ -26,7 +26,8 @@ function makeExcerpt(tree) {
 
 export function remarkArchive({ imageDirectory }) {
   return (tree, file) => {
-    file.data.astro.frontmatter.archiveExcerpt = makeExcerpt(tree);
+    const { frontmatter } = file.data.astro;
+    frontmatter.archiveExcerpt = makeExcerpt(tree);
 
     const headings = tree.children.filter((node) => node.type === 'heading');
     const firstLevel = Math.min(...headings.map((node) => node.depth));
@@ -35,11 +36,17 @@ export function remarkArchive({ imageDirectory }) {
     }
 
     let prioritizedImage = false;
+    let firstPhoto;
     visitParents(tree, 'image', (image, ancestors) => {
       if (!image.url.startsWith('/images/')) return;
 
       const originalUrl = image.url;
       const filename = decodeURIComponent(originalUrl.slice('/images/'.length));
+      if (!firstPhoto && /^[^/]+\.jpe?g$/i.test(filename)) {
+        const alt = image.alt?.trim();
+        firstPhoto = { path: originalUrl, alt: alt && !/\.jpe?g$/i.test(alt) ? alt : undefined };
+      }
+
       const localImage = relative(file.dirname, join(imageDirectory, filename));
       // A relative source lets Astro optimize the image while the link serves the original file.
       image.url = localImage.split(sep).join('/');
@@ -61,5 +68,7 @@ export function remarkArchive({ imageDirectory }) {
         children: [image],
       };
     });
+
+    frontmatter.archivePhoto = firstPhoto;
   };
 }

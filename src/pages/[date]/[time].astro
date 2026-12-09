@@ -20,8 +20,10 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { post, previous, next } = Astro.props;
 const title = formatPostTitle(post);
-const { location } = post.data;
-const { Content } = await render(post);
+const { date, description, location } = post.data;
+const author = { name: 'Vašek Henzl', url: 'https://henzl.info' };
+const datePublished = date.toISOString();
+const { Content, remarkPluginFrontmatter } = await render(post);
 
 function formatAngle(value: number, axis: 'latitude' | 'longitude') {
   const totalSeconds = Math.round(Math.abs(value) * 3_600);
@@ -35,12 +37,12 @@ function formatAngle(value: number, axis: 'latitude' | 'longitude') {
 }
 ---
 
-<ArchiveLayout title={title} description={post.data.description}>
+<ArchiveLayout title={title} description={description} photo={remarkPluginFrontmatter.archivePhoto} article={{ author, datePublished }}>
   <article>
     <header class="post-header">
       <div class="post-heading">
         <h1>
-          <time datetime={post.data.date.toISOString()}>{title}</time>
+          <time datetime={datePublished}>{title}</time>
         </h1>
         {location && (
           <a class="coordinates" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location.lat},${location.lng}`)}`} title="Přibližná poloha">
@@ -50,7 +52,7 @@ function formatAngle(value: number, axis: 'latitude' | 'longitude') {
           </a>
         )}
       </div>
-      <p class="post-byline">Zapsal <a href="https://henzl.info" rel="author"><strong>Vašek Henzl</strong></a></p>
+      <p class="post-byline">Zapsal <a href={author.url} rel="author"><strong>{author.name}</strong></a></p>
     </header>
     <div class="prose"><Content /></div>
   </article>
