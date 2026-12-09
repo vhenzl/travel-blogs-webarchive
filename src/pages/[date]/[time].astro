@@ -23,12 +23,15 @@ const title = formatPostTitle(post);
 const { location } = post.data;
 const { Content } = await render(post);
 
-function formatAngle(value: number, positive: string, negative: string) {
-  const tenths = Math.round(Math.abs(value) * 36_000);
-  const degrees = Math.floor(tenths / 36_000);
-  const minutes = Math.floor(tenths % 36_000 / 600);
-  const seconds = (tenths % 600 / 10).toFixed(1);
-  return `${degrees}°${minutes}'${seconds}"${value < 0 ? negative : positive}`;
+function formatAngle(value: number, axis: 'latitude' | 'longitude') {
+  const totalSeconds = Math.round(Math.abs(value) * 3_600);
+  const degrees = Math.floor(totalSeconds / 3_600);
+  const minutes = Math.floor((totalSeconds % 3_600) / 60);
+  const seconds = totalSeconds % 60;
+  const [positive, negative] = axis === 'latitude'
+    ? ['s.\u00A0š.', 'j.\u00A0š.']
+    : ['v.\u00A0d.', 'z.\u00A0d.'];
+  return `${degrees}°${minutes}′${seconds}″\u00A0${value < 0 ? negative : positive}`;
 }
 ---
 
@@ -42,7 +45,8 @@ function formatAngle(value: number, positive: string, negative: string) {
         {location && (
           <a class="coordinates" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location.lat},${location.lng}`)}`} title="Přibližná poloha">
             <span class="visually-hidden">Přibližná poloha{' '}</span>
-            <span>{formatAngle(location.lat, 'N', 'S')}</span>{' '}<span>{formatAngle(location.lng, 'E', 'W')}</span>
+            <span>{formatAngle(location.lat, 'latitude')},</span>{' '}
+            <span>{formatAngle(location.lng, 'longitude')}</span>
           </a>
         )}
       </div>
