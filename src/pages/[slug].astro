@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import ArchiveLayout from '../layouts/ArchiveLayout.astro';
+import { getExcerpt } from '../lib/excerpts';
+import { getPages } from '../lib/pages';
+
+export const getStaticPaths = (async () => {
+  const pages = await getPages();
+  return pages.map(({ slug, title, page }) => ({
+    params: { slug },
+    props: { title, page },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { title, page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<ArchiveLayout title={title} description={getExcerpt(page)} activePage={page.id}>
+  <h1>{title}</h1>
+  <div class="prose"><Content /></div>
+</ArchiveLayout>

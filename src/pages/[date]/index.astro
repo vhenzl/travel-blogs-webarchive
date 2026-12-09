@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import PostList from '../../components/PostList.astro';
+import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
+import { formatDay, getPosts, type PostEntry } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const byDate = new Map<string, PostEntry[]>();
+
+  for (const post of posts) {
+    const [date] = post.id.split('/');
+    const entries = byDate.get(date) ?? [];
+    entries.push(post);
+    byDate.set(date, entries);
+  }
+
+  return Array.from(byDate, ([date, entries]) => ({
+    params: { date },
+    props: { title: formatDay(date), posts: entries },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { title, posts } = Astro.props;
+---
+
+<ArchiveLayout title={title}>
+  <h1>{title}</h1>
+  <PostList posts={posts} />
+</ArchiveLayout>

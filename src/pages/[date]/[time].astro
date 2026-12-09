@@ -8,10 +8,10 @@ import { formatPostTitle, getPosts } from '../../lib/posts';
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
   return posts.map((post, index) => {
-    const [slug, time] = post.id.split('/');
+    const [date, time] = post.id.split('/');
 
     return {
-      params: { slug, time },
+      params: { date, time },
       props: { post, previous: posts[index - 1], next: posts[index + 1] },
     };
   });
