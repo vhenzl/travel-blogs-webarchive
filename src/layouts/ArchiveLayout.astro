@@ -12,7 +12,7 @@ interface Props {
 }
 
 const archive = getArchive();
-const { title, description = archive.description, home = false, activePage } = Astro.props;
+const { title, description, home = false, activePage } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', archive.url);
 const otherBlogs = archives.filter(({ id }) => id !== archive.id);
 const pages = await getPages();
@@ -28,7 +28,7 @@ const colors = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | {archive.title}</title>
-    <meta name="description" content={description || archive.description} />
+    {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical.href} />
   </head>
   <body>

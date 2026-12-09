@@ -2,7 +2,6 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
-import { getExcerpt } from '../../lib/excerpts';
 import { formatPostTitle, getPosts } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
@@ -33,7 +32,7 @@ function formatAngle(value: number, positive: string, negative: string) {
 }
 ---
 
-<ArchiveLayout title={title} description={getExcerpt(post)}>
+<ArchiveLayout title={title} description={post.data.description}>
   <article>
     <header class="post-header">
       <h1>

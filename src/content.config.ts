@@ -6,10 +6,11 @@ import { getArchive } from '../archive.config.mjs';
 const { id } = getArchive();
 const base = new URL(`../content/${id}/`, import.meta.url);
 const generateId = ({ entry }: { entry: string }) => entry.slice(0, -'.md'.length);
-const exportMetadata = z.object({
+const entryMetadata = z.object({
   wpUrlPath: z.string().startsWith('/'),
   date: z.coerce.date(),
   location: z.object({ lat: z.number(), lng: z.number() }).nullable(),
+  description: z.string().trim().optional(),
 });
 
 export const collections = {
@@ -19,11 +20,11 @@ export const collections = {
       pattern: '????-??-??/??-??.md',
       generateId,
     }),
-    schema: exportMetadata,
+    schema: entryMetadata,
   }),
   pages: defineCollection({
     loader: glob({ base: new URL('pages/', base), pattern: '*.md', generateId }),
-    schema: exportMetadata.extend({
+    schema: entryMetadata.extend({
       title: z.string().trim().min(1).optional(),
     }),
   }),

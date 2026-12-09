@@ -1,12 +1,14 @@
 ---
+import { getArchive } from '../../archive.config.mjs';
 import PostList from '../components/PostList.astro';
 import ArchiveLayout from '../layouts/ArchiveLayout.astro';
 import { getPosts } from '../lib/posts';
 
+const { description } = getArchive();
 const posts = await getPosts();
 ---
 
-<ArchiveLayout title="Deník" home>
+<ArchiveLayout title="Deník" description={description} home>
   <h1 class="visually-hidden">Deník</h1>
   <PostList posts={posts} />
 </ArchiveLayout>

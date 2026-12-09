@@ -29,4 +29,6 @@ Deploy each output directory at the root of its own domain. The output uses dire
 
 Each `content/<archive>/pages/<slug>.md` file becomes `/<slug>` and appears in the main menu in slug order. The `title` frontmatter field supplies the page heading and menu label. It defaults to the slug.
 
+The homepage and day indexes use the archive's meta description. Individual posts and standalone pages can set their own meta description with a `description` frontmatter field.
+
 Photos from `content/<archive>/images/` are available at their original `/images/` paths, and Astro generates responsive versions for the articles. The frontmatter retains each post's `wpUrlPath` for a future hosting redirect configuration.

@@ -2,7 +2,6 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import ArchiveLayout from '../layouts/ArchiveLayout.astro';
-import { getExcerpt } from '../lib/excerpts';
 import { getPages } from '../lib/pages';
 
 export const getStaticPaths = (async () => {
@@ -19,7 +18,7 @@ const { title, page } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<ArchiveLayout title={title} description={getExcerpt(page)} activePage={page.id}>
+<ArchiveLayout title={title} description={page.data.description} activePage={page.id}>
   <h1>{title}</h1>
   <div class="prose"><Content /></div>
 </ArchiveLayout>
