@@ -11,6 +11,9 @@ export const archives = [
       { file: 'torres-madrid.jpg', alt: 'Mrakodrapy Cuatro Torres v Madridu' },
       { file: 'sagrada-familia.jpg', alt: 'Věže baziliky Sagrada Família v Barceloně' },
       { file: 'carcassonne.jpg', alt: 'Opevněné město Carcassonne' },
+      { file: 'cs-es-map.jpg', alt: 'Mapa trasy z Česka do Madridu' },
+      { file: 'jmj-2011.png', alt: 'Světové dny mládeže v Madridu, 16.–21. srpna 2011' },
+      { file: 'jmj11.png', alt: 'Logo Světových dnů mládeže v Madridu 2011' },
     ],
   },
   {
