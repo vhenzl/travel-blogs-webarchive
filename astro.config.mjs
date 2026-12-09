@@ -2,9 +2,11 @@ import { hash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { getArchive } from './archive.config.mjs';
 import { remarkArchive } from './src/lib/remark-archive.mjs';
+import { getCanonicalPageUrl } from './src/lib/urls.mjs';
 
 const archive = getArchive();
 const contentDirectory = new URL(`./content/${archive.id}/`, import.meta.url);
@@ -21,6 +23,14 @@ const remarkArchiveOptions = {
 export default defineConfig({
   site: archive.url,
   output: 'static',
+  integrations: [
+    sitemap({
+      serialize(entry) {
+        const { pathname } = new URL(entry.url);
+        return { ...entry, url: getCanonicalPageUrl(pathname, archive.url).href };
+      },
+    }),
+  ],
   srcDir: projectPath('./src/'),
   outDir: projectPath(`./dist/${archive.id}/`),
   cacheDir: projectPath(`./node_modules/.astro/${archive.id}/`),

@@ -4,6 +4,7 @@ import { archives, getArchive } from '../../archive.config.mjs';
 import ArchiveBanner from '../components/ArchiveBanner.astro';
 import { archiveBanners } from '../lib/banners';
 import { getPages } from '../lib/pages';
+import { getCanonicalPageUrl } from '../lib/urls.mjs';
 import '../styles/archive.css';
 
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
 
 const archive = getArchive();
 const { title, description, home = false, activePage, photo, article } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', archive.url);
+const canonical = getCanonicalPageUrl(Astro.url.pathname, archive.url);
 const previewBanner = archiveBanners.find(({ file }) => file === archive.previewBanner);
 if (!previewBanner) throw new Error(`Unknown preview banner ${archive.previewBanner} for ${archive.id}`);
 
