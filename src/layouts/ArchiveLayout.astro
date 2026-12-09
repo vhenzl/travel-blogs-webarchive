@@ -54,7 +54,8 @@ const colors = {
     </main>
 
     <footer class="site-footer">
-      <nav class="reading-width" aria-label="Další cestovní deníky">
+      <nav aria-labelledby="other-diaries-heading">
+        <h2 id="other-diaries-heading" class="site-footer-heading">Další cestovní deníky</h2>
         <ul>
           {otherBlogs.map(({ title, url }) => <li><a href={new URL('/', url).href}>{title}</a></li>)}
         </ul>
