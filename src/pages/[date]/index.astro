@@ -2,7 +2,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import PostList from '../../components/PostList.astro';
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro';
-import { formatDay, getPosts, type PostEntry } from '../../lib/posts';
+import { formatDayIndexTitle, getPosts, type PostEntry } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -17,7 +17,7 @@ export const getStaticPaths = (async () => {
 
   return Array.from(byDate, ([date, entries]) => ({
     params: { date },
-    props: { title: formatDay(date), posts: entries },
+    props: { title: formatDayIndexTitle(date), posts: entries },
   }));
 }) satisfies GetStaticPaths;
 

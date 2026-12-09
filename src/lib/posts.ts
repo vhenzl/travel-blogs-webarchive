@@ -2,9 +2,19 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type PostEntry = CollectionEntry<'posts'>;
 
-const dateFormat = new Intl.DateTimeFormat('cs-CZ', {
+const dayIndexTitleFormat = new Intl.DateTimeFormat('cs-CZ', {
   dateStyle: 'long',
   timeZone: 'UTC',
+});
+
+const postTitleFormat = new Intl.DateTimeFormat('cs-CZ', {
+  timeZone: 'Europe/Prague',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
 });
 
 export async function getPosts() {
@@ -12,12 +22,11 @@ export async function getPosts() {
   return posts.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export function formatDay(day: string) {
-  return dateFormat.format(new Date(`${day}T00:00:00Z`));
+export function formatDayIndexTitle(routeDate: string) {
+  // ISO date-only strings parse as midnight UTC.
+  return dayIndexTitleFormat.format(Date.parse(routeDate));
 }
 
 export function formatPostTitle(post: PostEntry) {
-  // The path records local publication time, including posts whose UTC date differs.
-  const [day, time] = post.id.split('/');
-  return `${formatDay(day)} v ${time.replace('-', ':')}`;
+  return postTitleFormat.format(post.data.date);
 }
